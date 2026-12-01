@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cerdonio's · Sabor Characato – Carta 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+  <header class="top-bar">
+    <a href="#" class="brand-mini">
+      <img src="assets/logo-sticker.webp" alt="Logo Cerdonio's"/>
+      <div>
+        <div class="brand-mini-title">CERDONIO'S</div>
+        <div class="brand-mini-sub" id="top-sub">Sabor Characato</div>
+      </div>
+    </a>
+
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-pill active" data-lang="es">🇵🇪 ES</button>
+        <button type="button" class="lang-pill" data-lang="en">🇺🇸 EN</button>
+      </div>
+      <a href="#" class="wa-top-btn" id="top-wa-btn" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Logo aparte en marco claro con detalles sutiles de casona -->
+  <section class="logo-hero">
+    <div class="logo-stage-card">
+      <span class="casona-corner tl" aria-hidden="true"></span>
+      <span class="casona-corner tr" aria-hidden="true"></span>
+      <span class="casona-corner bl" aria-hidden="true"></span>
+      <span class="casona-corner br" aria-hidden="true"></span>
+
+      <!-- Arco colonial de medio punto y faroles de patio -->
+      <svg class="casona-arch-motif" viewBox="0 0 280 34" fill="none" aria-hidden="true">
+        <!-- Farol izquierdo -->
+        <line x1="34" y1="2" x2="34" y2="11" stroke="#0d2c54" stroke-width="1" stroke-opacity="0.5"/>
+        <path d="M29 11 H39 L37 22 H31 Z" stroke="#0d2c54" stroke-width="1" stroke-opacity="0.6"/>
+        <circle cx="34" cy="16.5" r="1.8" fill="#e87616" fill-opacity="0.85"/>
+        <!-- Arco central de casona -->
+        <path d="M56 30 H96 C108 30 114 7 140 7 C166 7 172 30 184 30 H224" stroke="rgba(232,118,22,0.58)" stroke-width="1"/>
+        <path d="M112 30 C118 15 126 11 140 11 C154 11 162 15 168 30" stroke="rgba(13,44,84,0.28)" stroke-width="1"/>
+        <polygon points="140,3 143,7 140,11 137,7" fill="rgba(232,118,22,0.75)"/>
+        <!-- Farol derecho -->
+        <line x1="246" y1="2" x2="246" y2="11" stroke="#0d2c54" stroke-width="1" stroke-opacity="0.5"/>
+        <path d="M241 11 H251 L249 22 H243 Z" stroke="#0d2c54" stroke-width="1" stroke-opacity="0.6"/>
+        <circle cx="246" cy="16.5" r="1.8" fill="#e87616" fill-opacity="0.85"/>
+      </svg>
+
+      <div class="logo-3d-scene" id="logo-3d-scene">
+        <div class="logo-3d-inner">
+          <img src="assets/logo-sticker.webp" alt="Cerdonio's - Sabor Characato" draggable="false"/>
+          <div class="logo-glare"></div>
+        </div>
+      </div>
+
+      <p class="hero-tagline" id="hero-tagline">Tu chicharronería favorita · Sabor Characato</p>
+      <div class="hero-divider"></div>
+      <p class="casona-subtle-text" id="hero-casona-line">Patio, sillar y tradición characata</p>
+      <p class="hero-hint" id="hero-hint">Mueve o arrastra cada plato en 3D · Toca para ver descripción</p>
+    </div>
+  </section>
+
+  <div class="filters-wrap">
+    <div class="filter-chips" id="filter-chips"></div>
+  </div>
+
+  <main id="menu-root"></main>
+
+  <footer>
+    <svg class="casona-balustrade" viewBox="0 0 240 18" fill="none" aria-hidden="true">
+      <line x1="8" y1="15" x2="232" y2="15" stroke="rgba(232,118,22,0.55)" stroke-width="1"/>
+      <path d="M24 15 C24 6 36 6 36 15 M48 15 C48 6 60 6 60 15 M72 15 C72 6 84 6 84 15 M96 15 C96 6 108 6 108 15 M132 15 C132 6 144 6 144 15 M156 15 C156 6 168 6 168 15 M180 15 C180 6 192 6 192 15 M204 15 C204 6 216 6 216 15" stroke="rgba(13,44,84,0.35)" stroke-width="1"/>
+      <polygon points="120,3 125,9 120,15 115,9" stroke="rgba(232,118,22,0.7)" stroke-width="1" fill="rgba(13,44,84,0.12)"/>
+    </svg>
+    <img class="footer-logo" src="assets/logo-sticker.webp" alt="Cerdonio's"/>
+    <p class="footer-sub" id="footer-location">Arequipa, Perú · En nuestra casona tradicional</p>
+    <p class="footer-note" id="footer-note">Carta visual 3D · Precios en Soles (S/)</p>
+  </footer>
+
+  <a href="#" class="float-wa" id="float-wa-btn" target="_blank" rel="noopener">
+    <span>💬</span>
+    <span id="float-wa-label">WhatsApp</span>
+  </a>
+
+  <div class="modal-overlay" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-modal-close aria-label="Cerrar">✕</button>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="js/menuData.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
