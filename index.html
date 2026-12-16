@@ -23,7 +23,6 @@
         <button type="button" class="lang-pill active" data-lang="es">🇵🇪 ES</button>
         <button type="button" class="lang-pill" data-lang="en">🇺🇸 EN</button>
       </div>
-      <a href="#" class="wa-top-btn" id="top-wa-btn" target="_blank" rel="noopener">💬 WhatsApp</a>
     </div>
   </header>
 
@@ -82,10 +81,34 @@
     <p class="footer-note" id="footer-note">Carta visual 3D · Precios en Soles (S/)</p>
   </footer>
 
-  <a href="#" class="float-wa" id="float-wa-btn" target="_blank" rel="noopener">
-    <span>💬</span>
-    <span id="float-wa-label">WhatsApp</span>
-  </a>
+  <button type="button" class="float-cart-btn" id="float-cart-btn" aria-label="Abrir canasta de pedido">
+    <span class="float-cart-icon" aria-hidden="true">🧺</span>
+    <span id="float-cart-label">Canasta</span>
+    <span class="cart-count-badge" id="float-cart-badge">0</span>
+  </button>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true" aria-label="Canasta de pedido">
+    <div class="cart-header">
+      <h3 id="cart-panel-title">🧺 Tu canasta</h3>
+      <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-mode-pills" id="cart-mode-pills"></div>
+      <input type="text" class="cart-note-input" id="cart-note-input" placeholder="N° de mesa, tu nombre o nota (opcional)"/>
+      <div class="cart-total-row">
+        <span class="cart-total-label" id="cart-total-label">Total</span>
+        <span class="cart-total-price" id="cart-total-price">S/ 0.00</span>
+      </div>
+      <a href="#" class="cart-wa-btn" id="cart-send-wa-btn" target="_blank" rel="noopener">
+        💬 <span id="cart-send-wa-label">Hacer pedido por WhatsApp</span>
+      </a>
+      <button type="button" class="cart-clear-btn" id="cart-clear-btn">Vaciar canasta</button>
+    </div>
+  </aside>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
 
   <div class="modal-overlay" id="detail-modal" role="dialog" aria-modal="true">
     <div class="modal-box">

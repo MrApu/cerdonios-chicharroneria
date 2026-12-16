@@ -18,10 +18,11 @@ cerdonios chicharroneria/
 
 ## Características
 
-- Tarjetas 3D minimalistas por plato (foto WebP ligera en 3D + nombre + precio).
-- Modal de detalle al tocar cualquier plato con ingredientes y enlace directo a **WhatsApp**.
+- Tarjetas 3D minimalistas por plato (foto WebP ligera en 3D + nombre + precio + botón `+`).
+- Modal de detalle al tocar cualquier plato con ingredientes y botón para agregar a la canasta.
+- Canasta flotante lateral (`🧺`) desde donde se envía el pedido armado por **WhatsApp**.
 - Cambio de idioma **Español / Inglés** (`ES / EN`).
-- Sin código QR, sin carrito, sin selector de cocción ni salsas.
+- Sin código QR, sin selector de cocción ni salsas.
 
 ## Configurar WhatsApp
 

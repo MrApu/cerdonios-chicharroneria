@@ -2,8 +2,14 @@
   'use strict';
 
   const { CONFIG, UI, SECTIONS, PORTIONS } = global.CERDONIOS_CLASSIC;
+  const STORAGE_KEY = 'cerdonios_cart_v1';
+
   let currentLang = 'es';
   let activeFilter = 'all';
+  let orderMode = 'mesa';
+  let orderNote = '';
+  let toastTimer = null;
+  let cart = loadCart();
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -14,8 +20,41 @@
       .replace(/'/g, '&#39;');
   }
 
+  function loadCart() {
+    try {
+      const raw = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed)
+        ? parsed.filter((c) => c && typeof c.id === 'string' && Number(c.qty) > 0)
+        : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      if (global.localStorage) {
+        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      }
+    } catch (_) {}
+  }
+
   function waUrl(message) {
     return `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
+  }
+
+  function findItemById(itemId) {
+    for (const sec of SECTIONS) {
+      const found = sec.items.find((item) => item.id === itemId);
+      if (found) return found;
+    }
+    return PORTIONS.items.find((p) => p.id === itemId) || null;
+  }
+
+  function getItemQty(itemId) {
+    const entry = cart.find((c) => c.id === itemId);
+    return entry ? entry.qty : 0;
   }
 
   function init3DScene(scene, onTap, opts) {
@@ -163,12 +202,17 @@
     }
   }
 
-  function findDishById(dishId) {
-    for (const sec of SECTIONS) {
-      const found = sec.items.find((item) => item.id === dishId);
-      if (found) return found;
+  function buildActionControlHTML(itemId) {
+    const qty = getItemQty(itemId);
+    if (qty > 0) {
+      return `
+        <div class="card-stepper">
+          <button type="button" class="step-btn" data-action="qty" data-id="${esc(itemId)}" data-delta="-1" aria-label="Menos">−</button>
+          <span class="step-qty">${qty}</span>
+          <button type="button" class="step-btn" data-action="qty" data-id="${esc(itemId)}" data-delta="1" aria-label="Más">+</button>
+        </div>`;
     }
-    return null;
+    return `<button type="button" class="card-add-btn" data-action="add" data-id="${esc(itemId)}" aria-label="Agregar">+</button>`;
   }
 
   function buildSectionHeaderHTML(title, sub) {
@@ -194,10 +238,12 @@
     document.getElementById('footer-location').textContent = CONFIG.location[currentLang];
     document.getElementById('footer-note').textContent = u.footerNote;
 
-    const waHref = waUrl(u.waGeneralMsg);
-    document.getElementById('top-wa-btn').href = waHref;
-    document.getElementById('float-wa-btn').href = waHref;
-    document.getElementById('float-wa-label').textContent = u.waBtn;
+    document.getElementById('float-cart-label').textContent = u.basketLabel;
+    document.getElementById('cart-panel-title').textContent = `🧺 ${u.basketTitle}`;
+    document.getElementById('cart-total-label').textContent = u.totalLabel;
+    document.getElementById('cart-send-wa-label').textContent = u.sendWaOrder;
+    document.getElementById('cart-clear-btn').textContent = u.clearBasket;
+    document.getElementById('cart-note-input').placeholder = u.notePlaceholder;
 
     document.querySelectorAll('.lang-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
@@ -239,7 +285,10 @@
         </div>
         <div class="card-minimal-bar">
           <h3 class="card-title">${esc(name)}</h3>
-          <span class="card-price">S/ ${esc(item.price)}</span>
+          <div class="card-price-row">
+            <span class="card-price">S/ ${esc(item.price)}</span>
+            <div class="card-action-slot" data-slot-id="${esc(item.id)}">${buildActionControlHTML(item.id)}</div>
+          </div>
         </div>
       </article>`;
   }
@@ -273,10 +322,13 @@
               .map((p) => {
                 const pName = p.name[currentLang];
                 return `
-                  <a class="portion-row" href="${esc(waUrl(u.waDishMsg(pName, p.price)))}" target="_blank" rel="noopener">
+                  <div class="portion-row">
                     <span class="portion-name">${esc(pName)}</span>
-                    <span class="portion-price">S/ ${esc(p.price)}</span>
-                  </a>`;
+                    <div class="portion-right">
+                      <span class="portion-price">S/ ${esc(p.price)}</span>
+                      <div class="card-action-slot" data-slot-id="${esc(p.id)}">${buildActionControlHTML(p.id)}</div>
+                    </div>
+                  </div>`;
               })
               .join('')}
           </div>
@@ -289,14 +341,163 @@
       app.querySelectorAll('.dish-card').forEach((card) => {
         const dishId = card.dataset.dishId;
         init3DScene(card.querySelector('.photo-scene'), () => openDetailModal(dishId));
-        const bar = card.querySelector('.card-minimal-bar');
-        if (bar) bar.addEventListener('click', () => openDetailModal(dishId));
+        const title = card.querySelector('.card-title');
+        if (title) title.addEventListener('click', () => openDetailModal(dishId));
       });
     });
   }
 
+  function syncMenuActionSlots() {
+    document.querySelectorAll('.card-action-slot[data-slot-id]').forEach((slot) => {
+      slot.innerHTML = buildActionControlHTML(slot.dataset.slotId);
+    });
+  }
+
+  function buildWhatsAppOrderMessage() {
+    const u = UI[currentLang];
+    let total = 0;
+    const lines = [u.waOrderHeader, ''];
+
+    cart.forEach((entry) => {
+      const item = findItemById(entry.id);
+      if (!item) return;
+      const lineTotal = parseFloat(item.price) * entry.qty;
+      total += lineTotal;
+      lines.push(`• ${entry.qty}x ${item.name[currentLang]} — S/ ${lineTotal.toFixed(2)}`);
+    });
+
+    lines.push('');
+    lines.push(`${u.waOrderModeLabel}: ${u.orderModes[orderMode]}`);
+    if (orderNote.trim()) {
+      lines.push(`${u.waOrderNoteLabel}: ${orderNote.trim()}`);
+    }
+    lines.push(`${u.waOrderTotalLabel}: S/ ${total.toFixed(2)}`);
+    return lines.join('\n');
+  }
+
+  function renderCart() {
+    const u = UI[currentLang];
+    const badge = document.getElementById('float-cart-badge');
+    const itemsBox = document.getElementById('cart-items');
+    const footer = document.getElementById('cart-footer');
+    const modePills = document.getElementById('cart-mode-pills');
+    const totalEl = document.getElementById('cart-total-price');
+    const sendBtn = document.getElementById('cart-send-wa-btn');
+
+    let totalCount = 0;
+    let subtotal = 0;
+
+    cart.forEach((entry) => {
+      const item = findItemById(entry.id);
+      if (!item) return;
+      totalCount += entry.qty;
+      subtotal += parseFloat(item.price) * entry.qty;
+    });
+
+    badge.textContent = totalCount;
+
+    if (cart.length === 0) {
+      itemsBox.innerHTML = `<div class="cart-empty">${esc(u.basketEmpty)}</div>`;
+      footer.style.display = 'none';
+      return;
+    }
+
+    footer.style.display = 'flex';
+    itemsBox.innerHTML = cart
+      .map((entry) => {
+        const item = findItemById(entry.id);
+        if (!item) return '';
+        const name = item.name[currentLang];
+        const linePrice = (parseFloat(item.price) * entry.qty).toFixed(2);
+        const thumb = item.img
+          ? `<img class="cart-item-thumb" src="${esc(item.img)}" alt="${esc(name)}"/>`
+          : `<div class="cart-item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🥗</div>`;
+        return `
+          <div class="cart-item">
+            ${thumb}
+            <div class="cart-item-info">
+              <div class="cart-item-name">${esc(name)}</div>
+              <div class="cart-item-price">S/ ${esc(linePrice)}</div>
+            </div>
+            <div class="cart-item-actions">
+              <div class="card-stepper">
+                <button type="button" class="step-btn" data-action="qty" data-id="${esc(item.id)}" data-delta="-1" aria-label="Menos">−</button>
+                <span class="step-qty">${entry.qty}</span>
+                <button type="button" class="step-btn" data-action="qty" data-id="${esc(item.id)}" data-delta="1" aria-label="Más">+</button>
+              </div>
+              <button type="button" class="cart-del-btn" data-action="remove" data-id="${esc(item.id)}" aria-label="Eliminar">🗑️</button>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    modePills.innerHTML = ['mesa', 'llevar', 'delivery']
+      .map((m) => `<button type="button" class="cart-mode-pill ${orderMode === m ? 'active' : ''}" data-mode="${m}">${esc(u.orderModes[m])}</button>`)
+      .join('');
+
+    totalEl.textContent = `S/ ${subtotal.toFixed(2)}`;
+    sendBtn.href = waUrl(buildWhatsAppOrderMessage());
+  }
+
+  function showToast(text) {
+    const el = document.getElementById('app-toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function pulseCartBtn() {
+    const btn = document.getElementById('float-cart-btn');
+    if (!btn) return;
+    btn.classList.remove('pulse');
+    void btn.offsetWidth;
+    btn.classList.add('pulse');
+  }
+
+  function updateCartItem(itemId, delta) {
+    const item = findItemById(itemId);
+    if (!item) return;
+
+    const existing = cart.find((c) => c.id === itemId);
+    if (!existing && delta > 0) {
+      cart.push({ id: itemId, qty: delta });
+      showToast(UI[currentLang].addedToast(item.name[currentLang]));
+      pulseCartBtn();
+    } else if (existing) {
+      existing.qty += delta;
+      if (existing.qty <= 0) {
+        cart = cart.filter((c) => c.id !== itemId);
+      } else if (delta > 0) {
+        showToast(UI[currentLang].addedToast(item.name[currentLang]));
+        pulseCartBtn();
+      }
+    }
+
+    saveCart();
+    syncMenuActionSlots();
+    renderCart();
+  }
+
+  function removeCartItem(itemId) {
+    cart = cart.filter((c) => c.id !== itemId);
+    saveCart();
+    syncMenuActionSlots();
+    renderCart();
+  }
+
+  function toggleCart(open) {
+    const panel = document.getElementById('cart-panel');
+    const overlay = document.getElementById('cart-overlay');
+    const isOpen = typeof open === 'boolean' ? open : !panel.classList.contains('open');
+    panel.classList.toggle('open', isOpen);
+    overlay.classList.toggle('open', isOpen);
+    panel.setAttribute('aria-hidden', String(!isOpen));
+  }
+
   function openDetailModal(dishId) {
-    const item = findDishById(dishId);
+    const item = findItemById(dishId);
     if (!item) return;
     const u = UI[currentLang];
     const name = item.name[currentLang];
@@ -312,9 +513,9 @@
         <div class="modal-desc-label">${esc(u.ingredientsTitle)}</div>
         <p class="modal-desc-text">${esc(item.desc[currentLang])}</p>
       </div>
-      <a class="modal-wa-btn" href="${esc(waUrl(u.waDishMsg(name, item.price)))}" target="_blank" rel="noopener">
-        💬 ${esc(u.waOrderDish)}
-      </a>`;
+      <button type="button" class="modal-add-btn" data-action="modal-add" data-id="${esc(item.id)}">
+        🧺 ${esc(u.addToBasket)} · S/ ${esc(item.price)}
+      </button>`;
     document.getElementById('detail-modal').classList.add('open');
   }
 
@@ -330,6 +531,7 @@
         updateStaticText();
         renderFilters();
         renderMenu();
+        renderCart();
       });
     });
 
@@ -341,13 +543,61 @@
       renderMenu();
     });
 
+    document.addEventListener('click', (e) => {
+      const actEl = e.target.closest('[data-action]');
+      if (!actEl) return;
+      const action = actEl.dataset.action;
+      const id = actEl.dataset.id;
+
+      if (action === 'add') {
+        e.stopPropagation();
+        updateCartItem(id, 1);
+      } else if (action === 'qty') {
+        e.stopPropagation();
+        updateCartItem(id, Number(actEl.dataset.delta || 0));
+      } else if (action === 'remove') {
+        removeCartItem(id);
+      } else if (action === 'modal-add') {
+        updateCartItem(id, 1);
+        closeModal();
+      }
+    });
+
+    document.getElementById('float-cart-btn').addEventListener('click', () => toggleCart(true));
+    document.getElementById('cart-close-btn').addEventListener('click', () => toggleCart(false));
+    document.getElementById('cart-overlay').addEventListener('click', () => toggleCart(false));
+
+    document.getElementById('cart-mode-pills').addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-mode]');
+      if (!pill) return;
+      orderMode = pill.dataset.mode;
+      renderCart();
+    });
+
+    document.getElementById('cart-note-input').addEventListener('input', (e) => {
+      orderNote = e.target.value;
+      if (cart.length > 0) {
+        document.getElementById('cart-send-wa-btn').href = waUrl(buildWhatsAppOrderMessage());
+      }
+    });
+
+    document.getElementById('cart-clear-btn').addEventListener('click', () => {
+      cart = [];
+      saveCart();
+      syncMenuActionSlots();
+      renderCart();
+    });
+
     const modal = document.getElementById('detail-modal');
     modal.addEventListener('click', (e) => {
       if (e.target === modal || e.target.closest('[data-modal-close]')) closeModal();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        closeModal();
+        toggleCart(false);
+      }
     });
   }
 
@@ -362,5 +612,6 @@
     updateStaticText();
     renderFilters();
     renderMenu();
+    renderCart();
   });
 })(window);
