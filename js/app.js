@@ -266,11 +266,9 @@
     const u = UI[currentLang];
     const name = item.name[currentLang];
     const badge =
-      item.badgeType === 'weekend'
-        ? `<span class="card-pill-badge">${esc(u.weekendBadge)}</span>`
-        : item.badgeType === 'family'
-          ? `<span class="card-pill-badge">${esc(u.familyBadge)}</span>`
-          : '';
+      item.badgeType === 'family'
+        ? `<span class="card-pill-badge">${esc(u.familyBadge)}</span>`
+        : '';
 
     return `
       <article class="dish-card ${item.id === 'plato-familiar' ? 'is-family' : ''}" data-dish-id="${esc(item.id)}">
@@ -314,10 +312,10 @@
         <section class="menu-section" id="sec-${PORTIONS.id}">
           ${buildSectionHeaderHTML(PORTIONS.title[currentLang], u.portionsHint)}
           <div class="portions-sheet">
-            <span class="casona-corner tl" aria-hidden="true"></span>
-            <span class="casona-corner tr" aria-hidden="true"></span>
-            <span class="casona-corner bl" aria-hidden="true"></span>
-            <span class="casona-corner br" aria-hidden="true"></span>
+            <span class="arabesque-corner arabesque-corner--sm tl" aria-hidden="true"></span>
+            <span class="arabesque-corner arabesque-corner--sm tr" aria-hidden="true"></span>
+            <span class="arabesque-corner arabesque-corner--sm bl" aria-hidden="true"></span>
+            <span class="arabesque-corner arabesque-corner--sm br" aria-hidden="true"></span>
             ${PORTIONS.items
               .map((p) => {
                 const pName = p.name[currentLang];

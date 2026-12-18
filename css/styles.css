@@ -134,55 +134,45 @@ body {
 }
 
 .logo-stage-card {
-  max-width: 590px;
+  max-width: 600px;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(6px);
   border: 1px solid var(--orange-line);
   border-radius: 26px;
-  padding: 1.25rem 1.5rem 1.25rem;
+  padding: 1.55rem 2.3rem 1.4rem;
   box-shadow: 0 18px 42px rgba(13, 44, 84, 0.08);
   position: relative;
 }
 
-/* Esquineros sutiles de fierro forjado / sillar */
-.casona-corner {
+/* Esquineros portón arabesco en Azul Presidente */
+.arabesque-corner {
   position: absolute;
-  width: 15px;
-  height: 15px;
+  width: 78px;
+  height: 78px;
+  background: url('../assets/arabesque-corner.webp') no-repeat center / contain;
   pointer-events: none;
-  border-color: var(--orange-line-hover);
-  border-style: solid;
-  opacity: 0.75;
+  opacity: 0.92;
 }
 
-.casona-corner::after {
-  content: '';
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--pres-blue);
+.arabesque-corner.tr { top: 10px; right: 10px; }
+.arabesque-corner.tl { top: 10px; left: 10px; transform: scaleX(-1); }
+.arabesque-corner.br { bottom: 10px; right: 10px; transform: scaleY(-1); }
+.arabesque-corner.bl { bottom: 10px; left: 10px; transform: scale(-1, -1); }
+
+.arabesque-corner--sm {
+  width: 52px;
+  height: 52px;
 }
 
-.casona-corner.tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; border-top-left-radius: 4px; }
-.casona-corner.tl::after { top: 3px; left: 3px; }
-.casona-corner.tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; border-top-right-radius: 4px; }
-.casona-corner.tr::after { top: 3px; right: 3px; }
-.casona-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 4px; }
-.casona-corner.bl::after { bottom: 3px; left: 3px; }
-.casona-corner.br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 4px; }
-.casona-corner.br::after { bottom: 3px; right: 3px; }
-
-/* Arco de medio punto y faroles coloniales */
-.casona-arch-motif {
-  display: block;
-  width: 280px;
-  max-width: 86%;
-  height: 34px;
-  margin: 0 auto 0.25rem;
-  pointer-events: none;
-}
+.arabesque-corner--sm.tr,
+.arabesque-corner--sm.tl { top: 8px; }
+.arabesque-corner--sm.br,
+.arabesque-corner--sm.bl { bottom: 8px; }
+.arabesque-corner--sm.tr,
+.arabesque-corner--sm.br { right: 8px; }
+.arabesque-corner--sm.tl,
+.arabesque-corner--sm.bl { left: 8px; }
 
 .logo-3d-scene {
   perspective: 950px;
@@ -231,7 +221,7 @@ body {
 .hero-divider {
   width: 160px;
   height: 1px;
-  background: var(--orange-line);
+  background: rgba(13, 44, 84, 0.28);
   margin: 0.55rem auto 0.45rem;
 }
 
@@ -570,14 +560,14 @@ main {
   color: var(--pres-blue);
 }
 
-/* ═══ PORCIONES CON ESQUINEROS DE CASONA ═══ */
+/* ═══ PORCIONES CON ESQUINEROS ARABESCOS ═══ */
 .portions-sheet {
   max-width: 720px;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--orange-line);
   border-radius: 20px;
-  padding: 1.35rem 1.65rem;
+  padding: 2rem 2.3rem;
   box-shadow: 0 10px 26px rgba(13, 44, 84, 0.07);
   position: relative;
 }
@@ -1136,6 +1126,20 @@ footer {
 }
 
 @media (max-width: 600px) {
+  .logo-stage-card {
+    padding: 1.3rem 1.35rem 1.2rem;
+  }
+  .arabesque-corner {
+    width: 52px;
+    height: 52px;
+  }
+  .arabesque-corner--sm {
+    width: 36px;
+    height: 36px;
+  }
+  .portions-sheet {
+    padding: 1.6rem 1.35rem;
+  }
   .dish-grid {
     grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
     gap: 0.9rem;

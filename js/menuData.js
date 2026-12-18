@@ -40,7 +40,6 @@
       waOrderNoteLabel: 'Detalle / Nota',
       waOrderTotalLabel: 'Total estimado',
       ingredientsTitle: 'Descripción e ingredientes',
-      weekendBadge: 'Solo Sáb. y Dom.',
       familyBadge: 'Familiar',
       portionsHint: 'Guarniciones y adicionales · Toca + para agregar',
       footerNote: 'Carta visual 3D · Precios en Soles (S/)'
@@ -64,7 +63,6 @@
       waOrderNoteLabel: 'Details / Note',
       waOrderTotalLabel: 'Estimated total',
       ingredientsTitle: 'Description & ingredients',
-      weekendBadge: 'Sat & Sun Only',
       familyBadge: 'Family Feast',
       portionsHint: 'Sides & extras · Tap + to add',
       footerNote: '3D Visual Menu · Prices in Peruvian Soles (S/)'
@@ -74,7 +72,7 @@
   const SECTIONS = [
     {
       id: 'chicharrones',
-      title: { es: 'TU CHICHARRONERÍA FAVORITA', en: 'YOUR FAVORITE CHICHARRONERÍA' },
+      title: { es: 'CHICHARRONES', en: 'CHICHARRONES' },
       sub: { es: 'Chicharrones clásicos y costillas', en: 'Classic chicharrones & ribs' },
       items: [
         {
@@ -120,55 +118,8 @@
       ]
     },
     {
-      id: 'corregidor',
-      title: { es: "CERDONIO'S & CORREGIDOR", en: "CERDONIO'S & CORREGIDOR" },
-      sub: { es: 'Especialidades de panceta crocante', en: 'Signature crispy pork belly styles' },
-      items: [
-        {
-          id: 'chicharron-andino',
-          name: { es: 'Chicharrón sabor Andino', en: 'Andean Flavor Chicharrón' },
-          desc: {
-            es: 'Panceta de cerdo, papas yema al horno, tunta revuelta, canchita achicharronada y sarza criolla.',
-            en: 'Crispy pork belly, baked yellow potatoes, scrambled tunta, toasted corn and sarza criolla.'
-          },
-          price: '25.00',
-          img: 'assets/dishes/chicharron-andino.webp'
-        },
-        {
-          id: 'chicharron-arequipeno',
-          name: { es: 'Chicharrón Arequipeño', en: 'Arequipa Chicharrón' },
-          desc: {
-            es: 'Crocante panceta de cerdo, camote frito en bastones, canchita achicharronada, papa yema al horno, sarza criolla y ají de casa.',
-            en: 'Crispy pork belly, fried sweet potato sticks, toasted corn, baked yellow potato, sarza criolla and house chili sauce.'
-          },
-          price: '35.00',
-          img: 'assets/dishes/chicharron-arequipeno.webp'
-        },
-        {
-          id: 'chicharron-aguacate',
-          name: { es: 'Chicharrón con Aguacate', en: 'Chicharrón with Avocado' },
-          desc: {
-            es: 'Crocante panceta de cerdo, camote frito en bastones, canchita achicharronada, papa yema al horno, aguacate y sarza criolla.',
-            en: 'Crispy pork belly, fried sweet potato sticks, toasted corn, baked yellow potato, fresh avocado and sarza criolla.'
-          },
-          price: '35.00',
-          img: 'assets/dishes/chicharron-aguacate.webp'
-        },
-        {
-          id: 'q-chicharron',
-          name: { es: "Q' Chicharrón", en: "Q' Chicharrón" },
-          desc: {
-            es: 'Crocante panceta de cerdo, camote frito en bastones, canchita achicharronada, papa yema al horno, bastones de queso, sarza criolla y ají de casa.',
-            en: 'Crispy pork belly, fried sweet potato sticks, toasted corn, baked yellow potato, fried cheese sticks, sarza criolla and house chili sauce.'
-          },
-          price: '35.00',
-          img: 'assets/dishes/q-chicharron.webp'
-        }
-      ]
-    },
-    {
       id: 'especiales',
-      title: { es: 'SUAVE POR DENTRO · CRUJIENTE POR FUERA', en: 'TENDER INSIDE · CRISPY OUTSIDE' },
+      title: { es: 'CRUJIENTES Y SUAVES', en: 'CRISPY & TENDER' },
       sub: { es: 'Plato familiar, cuy y canchicharrón', en: 'Family feast, cuy chactado & canchicharrón' },
       items: [
         {
@@ -268,35 +219,6 @@
           },
           price: '25.00',
           img: 'assets/dishes/pollo-plancha.webp'
-        }
-      ]
-    },
-    {
-      id: 'finde',
-      title: { es: 'SOLO SÁBADO Y DOMINGOS', en: 'SATURDAY & SUNDAY ONLY' },
-      sub: { es: 'Platos tradicionales de fin de semana', en: 'Traditional weekend regional dishes' },
-      items: [
-        {
-          id: 'chairito',
-          name: { es: 'Chairito', en: 'Chairito' },
-          badgeType: 'weekend',
-          desc: {
-            es: 'Plato tradicional, preparado con ingredientes carne de cordero, tripitas, chuño e insumos naturales de nuestra región.',
-            en: 'Traditional regional dish prepared with lamb meat, crispy tripe, Andean chuño and natural local ingredients.'
-          },
-          price: '20.00',
-          img: 'assets/dishes/chairito.webp'
-        },
-        {
-          id: 'menestron',
-          name: { es: 'Menestrón', en: 'Menestrón' },
-          badgeType: 'weekend',
-          desc: {
-            es: 'Es un plato de fusión, tiene como ingredientes carne, yuca, zapallo, choclo e insumos naturales de nuestra región.',
-            en: 'Fusion hearty soup prepared with beef, cassava, pumpkin, Andean corn and natural regional ingredients.'
-          },
-          price: '20.00',
-          img: 'assets/dishes/menestron.webp'
         }
       ]
     }
