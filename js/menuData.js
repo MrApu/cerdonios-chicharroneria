@@ -114,13 +114,23 @@
           },
           price: '40.00',
           img: 'assets/dishes/costillar-dorado.webp'
+        },
+        {
+          id: 'canchicharron',
+          name: { es: 'Canchicharrón', en: 'Canchicharrón (1 Kg)' },
+          desc: {
+            es: 'Un kilo de canchita achicharronada, con crujientes trozos de panceta y camotes fritos en bastones.',
+            en: 'One kilo of toasted Peruvian corn with crispy pork belly bites and fried sweet potato sticks.'
+          },
+          price: '25.00',
+          img: 'assets/dishes/canchicharron.webp'
         }
       ]
     },
     {
       id: 'especiales',
       title: { es: 'CRUJIENTES Y SUAVES', en: 'CRISPY & TENDER' },
-      sub: { es: 'Plato familiar, cuy y canchicharrón', en: 'Family feast, cuy chactado & canchicharrón' },
+      sub: { es: 'Plato familiar y cuy chactado', en: 'Family feast & cuy chactado' },
       items: [
         {
           id: 'plato-familiar',
@@ -142,16 +152,6 @@
           },
           price: '70.00',
           img: 'assets/dishes/cuy-chactado.webp'
-        },
-        {
-          id: 'canchicharron',
-          name: { es: 'Canchicharrón', en: 'Canchicharrón (1 Kg)' },
-          desc: {
-            es: 'Un kilo de canchita achicharronada, con crujientes trozos de panceta y camotes fritos en bastones.',
-            en: 'One kilo of toasted Peruvian corn with crispy pork belly bites and fried sweet potato sticks.'
-          },
-          price: '25.00',
-          img: 'assets/dishes/canchicharron.webp'
         }
       ]
     },
