@@ -385,14 +385,14 @@ main {
   justify-content: center;
   transform-style: preserve-3d;
   will-change: transform;
-  padding: 1rem;
+  padding: 0.85rem;
 }
 
 .photo-inner .dish-img {
   width: 100%;
   height: 100%;
-  max-width: 222px;
-  max-height: 222px;
+  max-width: 92%;
+  max-height: 92%;
   object-fit: contain;
   transform: translateZ(26px) scale(1.02);
   filter: drop-shadow(0 14px 20px rgba(13, 44, 84, 0.18));
@@ -1147,9 +1147,12 @@ footer {
   .photo-scene {
     height: 185px;
   }
+  .photo-inner {
+    padding: 0.55rem;
+  }
   .photo-inner .dish-img {
-    max-width: 150px;
-    max-height: 150px;
+    max-width: 92%;
+    max-height: 92%;
   }
   .card-minimal-bar {
     padding: 0.72rem 0.78rem 0.8rem;

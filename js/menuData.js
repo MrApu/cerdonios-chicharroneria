@@ -5,12 +5,12 @@
   const CONFIG = {
     brandName: "CERDONIO'S",
     tagline: {
-      es: 'Tu chicharronería favorita · Sabor Characato',
-      en: 'Your favorite chicharronería · Characato Flavor'
+      es: 'Tu chicharronería favorita',
+      en: 'Your favorite chicharronería'
     },
     casonaLine: {
-      es: 'Patio, sillar y tradición characata',
-      en: 'Courtyard, sillar stone & Characato tradition'
+      es: 'Patio, sillar y tradición arequipeña',
+      en: 'Courtyard, sillar stone & Arequipa tradition'
     },
     location: {
       es: 'Arequipa, Perú · En nuestra casona tradicional',
@@ -73,7 +73,7 @@
     {
       id: 'chicharrones',
       title: { es: 'CHICHARRONES', en: 'CHICHARRONES' },
-      sub: { es: 'Chicharrones clásicos y costillas', en: 'Classic chicharrones & ribs' },
+      sub: { es: 'Chicharrones clásicos, especiales y plato familiar', en: 'Classic, house chicharrones & family feast' },
       items: [
         {
           id: 'chicharron-clasico',
@@ -86,6 +86,26 @@
           img: 'assets/dishes/chicharron-clasico.webp'
         },
         {
+          id: 'chicharron-andino',
+          name: { es: 'Chicharrón Sabor Andino', en: 'Andean Flavor Chicharrón' },
+          desc: {
+            es: 'Panceta de cerdo, papas yema al horno, tunta revuelta, canchita achicharronada y sarza criolla.',
+            en: 'Crispy pork belly, baked yellow potatoes, scrambled tunta, toasted corn and sarza criolla.'
+          },
+          price: '25.00',
+          img: 'assets/dishes/chicharron-andino.webp'
+        },
+        {
+          id: 'chicharron-aguacate',
+          name: { es: 'Chicharrón con Aguacate', en: 'Chicharrón with Avocado' },
+          desc: {
+            es: 'Crocante panceta de cerdo, camote frito en bastones, canchita achicharronada, papa yema al horno, aguacate y sarza criolla.',
+            en: 'Crispy pork belly, fried sweet potato sticks, toasted corn, baked yellow potato, fresh avocado and sarza criolla.'
+          },
+          price: '35.00',
+          img: 'assets/dishes/chicharron-aguacate.webp'
+        },
+        {
           id: 'cerdonauta-arequipeno',
           name: { es: 'Cerdonauta Arequipeño', en: 'Arequipa Cerdonauta' },
           desc: {
@@ -94,6 +114,44 @@
           },
           price: '40.00',
           img: 'assets/dishes/cerdonauta-arequipeno.webp'
+        },
+        {
+          id: 'canchicharron',
+          name: { es: 'Canchicharrón', en: 'Canchicharrón (1 Kg)' },
+          desc: {
+            es: 'Un kilo de canchita achicharronada, con crujientes trozos de panceta y camotes fritos en bastones.',
+            en: 'One kilo of toasted Peruvian corn with crispy pork belly bites and fried sweet potato sticks.'
+          },
+          price: '25.00',
+          img: 'assets/dishes/canchicharron.webp'
+        },
+        {
+          id: 'plato-familiar',
+          name: { es: 'Plato familiar arequipeño', en: 'Arequipa Family Feast' },
+          badgeType: 'family',
+          desc: {
+            es: 'Un festín diseñado para celebrar la mesa compartida:\n1.- Pastel de papa (Arequipeño, horneado al punto, cremoso y cubierto con queso gratinado) y/o papas yema al horno y camotes fritos en bastones.\n2.- Seis rocotos rellenos, de sabor intenso y relleno artesanal.\n3.- Panceta de cerdo (1.5 Kg.), piel crujiente y carne jugosa que evoca lo mejor de la tradición.\n4.- Bebida natural (1L.) refrescante.\n5.- Ají especial tipo ocopa, de textura suave y sabor profundo y sarza criolla.',
+            en: 'A feast designed for the shared table:\n1. Creamy baked Arequipa potato gratin (pastel de papa) and/or baked yellow potatoes & fried sweet potato sticks.\n2. Six artisan stuffed rocoto peppers.\n3. Crispy pork belly (1.5 kg), crunchy skin and juicy meat.\n4. Refreshing natural drink (1L).\n5. Special ocopa-style chili sauce and sarza criolla.'
+          },
+          price: '150.00',
+          img: 'assets/dishes/plato-familiar.webp'
+        }
+      ]
+    },
+    {
+      id: 'cuy-costillas',
+      title: { es: 'CUY Y COSTILLAS', en: 'CUY & RIBS' },
+      sub: { es: 'Cuy chactado, costillas de cerdo y costillar de cordero', en: 'Cuy chactado, pork ribs & lamb ribs' },
+      items: [
+        {
+          id: 'cuy-chactado',
+          name: { es: 'Cuy Chactado', en: 'Crispy Cuy Chactado' },
+          desc: {
+            es: 'Crujiente y tierno cuy, tunta revuelta, pastel de papa, camotes fritos en bastones, canchita achicharronada, ají de casa y sarza criolla.',
+            en: 'Crispy and tender traditional fried guinea pig, scrambled tunta, potato gratin, sweet potato sticks, toasted corn, house chili sauce and sarza criolla.'
+          },
+          price: '70.00',
+          img: 'assets/dishes/cuy-chactado.webp'
         },
         {
           id: 'costillitas-bbq',
@@ -114,52 +172,34 @@
           },
           price: '40.00',
           img: 'assets/dishes/costillar-dorado.webp'
-        },
+        }
+      ]
+    },
+    {
+      id: 'pollo-alitas',
+      title: { es: 'POLLO Y ALITAS', en: 'CHICKEN & WINGS' },
+      sub: { es: 'Pollo a la plancha, broaster y alitas en salsa', en: 'Grilled & broaster chicken and glazed wings' },
+      items: [
         {
-          id: 'canchicharron',
-          name: { es: 'Canchicharrón', en: 'Canchicharrón (1 Kg)' },
+          id: 'pollo-plancha',
+          name: { es: 'Pollo a la plancha', en: 'Grilled Chicken Fillet' },
           desc: {
-            es: 'Un kilo de canchita achicharronada, con crujientes trozos de panceta y camotes fritos en bastones.',
-            en: 'One kilo of toasted Peruvian corn with crispy pork belly bites and fried sweet potato sticks.'
+            es: 'Filete de pollo, papa yema al horno y/o papas fritas, bastones de camotes fritos, ensalada de legumbres y ají de casa.',
+            en: 'Grilled chicken breast fillet, baked yellow potato and/or French fries, fried sweet potato sticks, vegetable salad and house chili sauce.'
           },
           price: '25.00',
-          img: 'assets/dishes/canchicharron.webp'
-        }
-      ]
-    },
-    {
-      id: 'especiales',
-      title: { es: 'CRUJIENTES Y SUAVES', en: 'CRISPY & TENDER' },
-      sub: { es: 'Plato familiar y cuy chactado', en: 'Family feast & cuy chactado' },
-      items: [
-        {
-          id: 'plato-familiar',
-          name: { es: 'Plato familiar arequipeño', en: 'Arequipa Family Feast' },
-          badgeType: 'family',
-          desc: {
-            es: 'Un festín diseñado para celebrar la mesa compartida:\n1.- Pastel de papa (Arequipeño, horneado al punto, cremoso y cubierto con queso gratinado) y/o papas yema al horno y camotes fritos en bastones.\n2.- Seis rocotos rellenos, de sabor intenso y relleno artesanal.\n3.- Panceta de cerdo (1.5 Kg.), piel crujiente y carne jugosa que evoca lo mejor de la tradición.\n4.- Bebida natural (1L.) refrescante.\n5.- Ají especial tipo ocopa, de textura suave y sabor profundo y sarza criolla.',
-            en: 'A feast designed for the shared table:\n1. Creamy baked Arequipa potato gratin (pastel de papa) and/or baked yellow potatoes & fried sweet potato sticks.\n2. Six artisan stuffed rocoto peppers.\n3. Crispy pork belly (1.5 kg), crunchy skin and juicy meat.\n4. Refreshing natural drink (1L).\n5. Special ocopa-style chili sauce and sarza criolla.'
-          },
-          price: '150.00',
-          img: 'assets/dishes/plato-familiar.webp'
+          img: 'assets/dishes/pollo-plancha.webp'
         },
         {
-          id: 'cuy-chactado',
-          name: { es: 'Cuy Chactado', en: 'Crispy Cuy Chactado' },
+          id: 'pollo-broaster',
+          name: { es: 'Pollo Broaster', en: 'Broaster Chicken' },
           desc: {
-            es: 'Crujiente y tierno cuy, tunta revuelta, pastel de papa, camotes fritos en bastones, canchita achicharronada, ají de casa y sarza criolla.',
-            en: 'Crispy and tender traditional fried guinea pig, scrambled tunta, potato gratin, sweet potato sticks, toasted corn, house chili sauce and sarza criolla.'
+            es: 'Presas de pollo broaster, papas yema al horno y/o papas fritas, camote frito en bastones y ensalada de legumbres.',
+            en: 'Crispy broaster chicken pieces, baked yellow potatoes and/or French fries, fried sweet potato sticks and vegetable salad.'
           },
-          price: '70.00',
-          img: 'assets/dishes/cuy-chactado.webp'
-        }
-      ]
-    },
-    {
-      id: 'alitas-pollos',
-      title: { es: 'ALITAS & POLLOS', en: 'WINGS & CHICKEN' },
-      sub: { es: 'Alitas en salsa, broaster y a la plancha', en: 'Glazed wings, broaster & grilled chicken' },
-      items: [
+          price: '25.00',
+          img: 'assets/dishes/pollo-broaster.webp'
+        },
         {
           id: 'alitas-bbq',
           name: { es: 'Alitas BBQ', en: 'BBQ Wings' },
@@ -199,26 +239,6 @@
           },
           price: '25.00',
           img: 'assets/dishes/alitas-broaster.webp'
-        },
-        {
-          id: 'pollo-broaster',
-          name: { es: 'Pollo Broaster', en: 'Broaster Chicken' },
-          desc: {
-            es: 'Presas de pollo broaster, papas yema al horno y/o papas fritas, camote frito en bastones y ensalada de legumbres.',
-            en: 'Crispy broaster chicken pieces, baked yellow potatoes and/or French fries, fried sweet potato sticks and vegetable salad.'
-          },
-          price: '25.00',
-          img: 'assets/dishes/pollo-broaster.webp'
-        },
-        {
-          id: 'pollo-plancha',
-          name: { es: 'Pollo a la plancha', en: 'Grilled Chicken Fillet' },
-          desc: {
-            es: 'Filete de pollo, papa yema al horno y/o papas fritas, bastones de camotes fritos, ensalada de legumbres y ají de casa.',
-            en: 'Grilled chicken breast fillet, baked yellow potato and/or French fries, fried sweet potato sticks, vegetable salad and house chili sauce.'
-          },
-          price: '25.00',
-          img: 'assets/dishes/pollo-plancha.webp'
         }
       ]
     }

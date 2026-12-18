@@ -234,7 +234,7 @@
     document.getElementById('hero-tagline').textContent = CONFIG.tagline[currentLang];
     document.getElementById('hero-casona-line').textContent = CONFIG.casonaLine[currentLang];
     document.getElementById('hero-hint').textContent = u.dragHint;
-    document.getElementById('top-sub').textContent = currentLang === 'es' ? 'Sabor Characato' : 'Characato Flavor';
+    document.getElementById('top-sub').textContent = currentLang === 'es' ? 'Chicharronería' : 'Chicharronería';
     document.getElementById('footer-location').textContent = CONFIG.location[currentLang];
     document.getElementById('footer-note').textContent = u.footerNote;
 

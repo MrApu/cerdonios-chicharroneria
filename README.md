@@ -1,4 +1,4 @@
-# Cerdonio's · Sabor Characato — Carta Visual 3D
+# Cerdonio's — Carta Visual 3D
 
 Carta digital de 1 sola página para **Cerdonio's**, con estética clásica en madera clara / sillar, tipografía **Azul Presidente** (`#0d2c54`), bordes finos naranja (`1px`) y detalles sutiles de casona arequipeña.
 
